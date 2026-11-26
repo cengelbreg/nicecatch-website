@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>render</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&display=swap">
+<body style="margin:0;background:#171717"><canvas id="c" width="1080" height="1080" style="width:540px;height:540px"></canvas>
+<script>
+const P=[{"k": "Same question, four answers", "h": "Four AIs. <em>Four different</em> number ones.", "b": "We asked each for the best AI guest messaging tool for US vacation rentals. Each put a different tool first."}, {"k": "Built for the job", "h": "Built for exactly this. <em>Named by none.</em>", "b": "Asked how a US property manager should handle after-hours maintenance calls, three AIs skipped the service built to do it."}, {"k": "One owner, most of the answers", "h": "<em>12 of 20</em> mentions. One company.", "b": "Two self-storage software questions in ChatGPT and Gemini. Most of the tools named belong to one group of brands."}, {"k": "Winner takes all", "h": "Some answers name <em>one tool.</em> Just one.", "b": "Asked for the best guest WiFi marketing tool for vacation rentals, ChatGPT and Gemini each named the same single product."}, {"k": "The wording decides", "h": "Missing one week. <em>First the next.</em>", "b": "Gemini left an inspection app out when asked about property managers. Asked about landlords a week later, it put that app first."}, {"k": "Leading isn't everywhere", "h": "First on pricing. <em>Behind on the next question.</em>", "b": "One tool came first for revenue management in all three AIs. On benchmarking, a rival came ahead of it in all three."}, {"k": "Suites win by default", "h": "Ask about a specialist job. <em>Get a big suite.</em>", "b": "Asked for software to automate a property management company's processes, AI mostly named all-in-one platforms."}, {"k": "Rank depends on the AI", "h": "First on one AI. <em>Three rivals ahead</em> on the others.", "b": "Guest screening for US vacation rentals: ChatGPT put one tool first. Perplexity and Gemini each named at least three before it."}, {"k": "One check isn't enough", "h": "Ten questions. <em>Five runs each.</em> Every major AI.", "b": "Answers change from run to run. A real audit asks each buyer question five times in each assistant and counts how often you're named."}, {"k": "Start 2027 with a number", "h": "Where does AI <em>put you?</em>", "b": "Tell us your category. We'll ask your buyer's question in ChatGPT, Gemini and Perplexity and send you the snapshot. Free."}];
+const q=new URLSearchParams(location.search),n=parseInt(q.get('n')||'1',10);
+const ok=['https://publish.buffer.com'];const o=ok.includes(q.get('o'))?q.get('o'):null;
+const C=document.getElementById('c'),x=C.getContext('2d');
+function toks(h){const out=[];let em=false;h.split(/(<em>|<\/em>)/).forEach(s=>{if(s==='<em>'){em=true;return}if(s==='</em>'){em=false;return}s.split(/(\s+)/).forEach(w=>{if(w&&!/^\s+$/.test(w))out.push({w,em})})});return out}
+function wrap(tokens,font,maxW){x.font=font;const lines=[];let line=[],wd=0;const sp=x.measureText(' ').width;
+ for(const t of tokens){const tw=x.measureText(t.w).width;if(line.length&&wd+sp+tw>maxW){lines.push(line);line=[];wd=0}wd+=(line.length?sp:0)+tw;line.push(t)}if(line.length)lines.push(line);return lines}
+async function draw(){
+ await document.fonts.load('800 82px Montserrat');await document.fonts.load('500 40px Montserrat');
+ const p=P[n-1];const L=96,R=1080-96,W=R-L;
+ x.fillStyle='#171717';x.fillRect(0,0,1080,1080);
+ x.textBaseline='alphabetic';
+ x.font='800 33px Montserrat';x.fillStyle='#FFF21A';if(x.letterSpacing!==undefined)x.letterSpacing='3px';x.fillText(p.k.toUpperCase(),L,113+33);if(x.letterSpacing!==undefined)x.letterSpacing='0px';
+ const HF='800 82px Montserrat',BF='500 40px Montserrat';
+ const hl=wrap(toks(p.h),HF,W),bl=wrap(toks(p.b),BF,W);
+ const hLH=87,bLH=54,gap=40;const total=hl.length*hLH+gap+bl.length*bLH;
+ let y=(1080-total)/2+70;
+ x.font=HF;const sp=x.measureText(' ').width;
+ for(const ln of hl){let xx=L;for(const t of ln){x.fillStyle=t.em?'#A66BFF':'#F5F5F7';x.fillText(t.w,xx,y);xx+=x.measureText(t.w).width+sp}y+=hLH}
+ y+=gap-hLH+bLH;x.font=BF;x.fillStyle='#E2E2E6';const sp2=x.measureText(' ').width;
+ for(const ln of bl){let xx=L;for(const t of ln){x.fillText(t.w,xx,y);xx+=x.measureText(t.w).width+sp2}y+=bLH}
+ // footer: logo bubble
+ const fy=1080-91;x.save();x.translate(L,fy-42);x.scale(1.0,1.0);x.fillStyle='#FFF21A';
+ x.beginPath();x.moveTo(4,0);x.lineTo(56,0);x.quadraticCurveTo(60,0,60,4);x.lineTo(60,36);x.quadraticCurveTo(60,40,56,40);x.lineTo(22,40);x.lineTo(10,52);x.lineTo(10,40);x.lineTo(4,40);x.quadraticCurveTo(0,40,0,36);x.lineTo(0,4);x.quadraticCurveTo(0,0,4,0);x.fill();
+ x.strokeStyle='#171717';x.lineWidth=6;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(16,20);x.lineTo(25,29);x.lineTo(44,10);x.stroke();x.restore();
+ x.font='800 35px Montserrat';x.fillStyle='#F5F5F7';x.fillText('Nice Catch!',L+82,fy);
+ x.font='500 35px Montserrat';x.fillStyle='#B9B9C0';const u='getnicecatch.com';x.fillText(u,R-x.measureText(u).width,fy);
+ C.toBlob(b=>{document.title='ready';if(o)parent.postMessage({ncName:'nicecatch-b3-'+n+'.png',blob:b},o)},'image/png');
+}
+draw();
+</script>
