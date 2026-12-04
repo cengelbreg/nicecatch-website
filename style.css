@@ -84,7 +84,7 @@ section{padding-top:64px;padding-bottom:64px}
 .steps li::before{content:counter(s);position:absolute;left:24px;top:24px;width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--lime);font-weight:800;display:flex;align-items:center;justify-content:center}
 .steps h3{margin:0 0 6px;font-size:20px}
 .steps p{margin:0;color:var(--body);font-size:17px}
-.who{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:44px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
 .who a.card{text-decoration:none;display:block;border:2px solid transparent}
 .who a.card:hover{border-color:var(--lav)}
 .who .more{display:inline-block;margin-top:14px;font-weight:700;color:var(--lime-ink)}
@@ -100,3 +100,7 @@ section{padding-top:64px;padding-bottom:64px}
 .cookie-btns{display:flex;gap:10px}
 .cookie .btn{padding:10px 18px;font-size:15px}
 .btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--ink-3)}
+
+.grid a.card{text-decoration:none;color:inherit;display:block;border:2px solid transparent}
+.grid a.card:hover{border-color:var(--lav)}
+.grid a.card .more{display:inline-block;margin-top:14px;font-weight:700;color:var(--lime-ink)}

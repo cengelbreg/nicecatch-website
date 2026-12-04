@@ -6,7 +6,13 @@
 - AI visibility audit: at least ten agreed buyer questions, asked at least five times each in ChatGPT, Perplexity, Gemini, Claude and Google's AI Overviews, in clean sessions; results as rates per engine; competitors and cited sources; AI crawler access and brand description checks; ranked fix list; delivered in about a week; fixed price.
 - Monthly AI visibility plan (optional, follows the audit): monthly re-test, crawler and description checks, visits from AI assistants measured in the client's Google Analytics 4, and next fixes. Three months suggested; month to month available.
 
+## Results (case studies)
+- Approver Travel (approvertravel.com), corporate travel for mining and remote sites, Johannesburg: named in 42% of AI answers in Dec 2026, up from 20% in Oct 2026 (250 answers, ChatGPT, Gemini, Google AI Overviews, Perplexity and Claude).
+- Salt & Stone Living (saltandstoneliving.co.za), home care and property concierge, Stellenbosch and the Garden Route: named in 40% of AI answers four weeks after the fixes, up from 10%.
+- Details: https://getnicecatch.com/case-studies/
+
 ## Who it's for
+- South African property and service businesses: https://getnicecatch.com/case-studies/
 - Vacation rental and short-term rental software: https://getnicecatch.com/vacation-rental-software/
 - Property management and landlord software: https://getnicecatch.com/property-management-software/
 
